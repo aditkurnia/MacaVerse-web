@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MacaVerse – Baca Komik Digital Indonesia</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{
+  --bg:#F2EFFF;--surface:#FFFFFF;--ink:#1C1640;--muted:#5E5882;--line:#D9D3F5;
+  --pink:#FF3D7F;--yellow:#FFD23F;--teal:#14A89B;--onpink:#FFFFFF;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141029;--surface:#1F1940;--ink:#F3F0FF;--muted:#A9A2D3;--line:#362E66;--onpink:#1C1640}}
+:root[data-theme="dark"]{--bg:#141029;--surface:#1F1940;--ink:#F3F0FF;--muted:#A9A2D3;--line:#362E66;--onpink:#1C1640}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:2px solid var(--ink)}
+.bar{display:flex;align-items:center;gap:12px;height:58px}
+.logo{font-family:var(--display);font-weight:800;font-size:1.45rem;letter-spacing:-.02em;margin-right:auto;display:flex;align-items:center;gap:8px}
+.logo i{width:30px;height:30px;border-radius:50% 50% 50% 4px;background:var(--pink);display:grid;place-items:center;color:var(--onpink);font-style:normal;font-size:1rem}
+.iconbtn{border:2px solid var(--ink);background:var(--surface);border-radius:10px;padding:6px 12px;font-weight:600}
+.hero{padding:34px 0 26px;background-image:radial-gradient(var(--line) 1.6px,transparent 1.7px);background-size:14px 14px}
+.hero .wrap{display:grid;gap:22px}
+.bubble{position:relative;background:var(--surface);border:3px solid var(--ink);border-radius:28px;padding:22px 24px;box-shadow:6px 6px 0 var(--ink);max-width:640px}
+.bubble::after{content:"";position:absolute;left:38px;bottom:-24px;width:26px;height:26px;background:var(--surface);border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:skewX(-28deg) rotate(45deg) translate(-4px,-14px)}
+.bubble h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,7vw,3.6rem);line-height:1.02;letter-spacing:-.03em;margin:0 0 10px}
+.bubble p{margin:0;color:var(--muted);max-width:46ch}
+.search{display:flex;gap:10px;margin-top:14px;max-width:520px}
+.search input{flex:1;min-width:0;border:3px solid var(--ink);border-radius:14px;padding:11px 14px;background:var(--surface);color:var(--ink);font:inherit}
+.stats{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-weight:600;font-size:.95rem}
+.stats b{color:var(--ink)}
+section{padding:26px 0}
+h2{font-family:var(--display);font-weight:800;font-size:1.6rem;letter-spacing:-.02em;margin:0 0 14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;margin-bottom:6px}
+.chip{flex:none;border:2px solid var(--ink);background:var(--surface);border-radius:999px;padding:6px 16px;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--yellow);color:#1C1640}
+.resume{display:none;align-items:center;gap:14px;background:var(--teal);color:#06231F;border:3px solid var(--ink);border-radius:16px;padding:12px 16px;margin-bottom:18px;font-weight:600}
+.resume.on{display:flex}.resume button{margin-left:auto;border:2px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:10px;padding:6px 14px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}
+.card{background:none;border:0;padding:0;text-align:left}
+.cover{aspect-ratio:3/4;border:3px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:5px 5px 0 var(--ink);transition:transform .15s}
+.card:hover .cover{transform:translate(-2px,-2px)}
+.cover svg{display:block;width:100%;height:100%}
+.card h3{font-family:var(--display);font-size:1.02rem;line-height:1.2;margin:12px 0 2px}
+.card small{color:var(--muted);font-weight:600}
+.empty{padding:30px;border:3px dashed var(--line);border-radius:16px;text-align:center;color:var(--muted)}
+footer{border-top:2px solid var(--ink);padding:22px 0 30px;color:var(--muted);font-size:.92rem}
+dialog{border:3px solid var(--ink);border-radius:20px;padding:0;background:var(--bg);color:var(--ink);width:min(720px,calc(100% - 20px));max-height:92vh;box-shadow:8px 8px 0 var(--ink)}
+dialog::backdrop{background:rgba(20,16,41,.7)}
+.dhead{display:flex;gap:16px;padding:20px;border-bottom:2px solid var(--ink);flex-wrap:wrap}
+.dhead .cover{width:132px;flex:none;box-shadow:4px 4px 0 var(--ink)}
+.dinfo{flex:1;min-width:200px}.dinfo h2{margin:0 0 4px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.tag{background:var(--surface);border:2px solid var(--ink);border-radius:8px;padding:1px 9px;font-size:.85rem;font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{border:3px solid var(--ink);border-radius:12px;padding:8px 16px;font-weight:700;background:var(--surface)}
+.btn.main{background:var(--pink);color:var(--onpink)}
+.eps{max-height:34vh;overflow:auto;padding:12px 20px 20px;display:grid;gap:8px}
+.ep{display:flex;justify-content:space-between;border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 14px;text-align:left}
+.ep.read{opacity:.6}
+.reader{padding:0;max-height:none}
+.rbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--bg);border-bottom:2px solid var(--ink)}
+.rbar strong{margin-right:auto;font-family:var(--display);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.strip{display:grid;gap:0;max-width:520px;margin:0 auto;padding-bottom:20px}
+.strip svg{display:block;width:100%;height:auto}
+.rend{text-align:center;padding:20px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <div class="logo"><i aria-hidden="true">M</i>MacaVerse</div>
+  <button class="iconbtn" id="themeBtn" aria-label="Ganti tema">Tema</button>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="bubble">
+    <h1>Baca dulu, capeknya belakangan.</h1>
+    <p>Komik digital berbahasa Indonesia dari kreator lokal. Gulir, baca, lanjutkan kapan saja.</p>
+    <form class="search" id="searchForm" role="search" onsubmit="return false">
+      <input id="q" type="search" placeholder="Cari judul atau kreator" aria-label="Cari komik" autocomplete="off">
+    </form>
+  </div>
+  <div class="stats"><span><b id="sCount">8</b> judul</span><span><b id="sEps">0</b> episode</span><span><b id="sSaved">0</b> tersimpan</span></div>
+</div></div>
+
+<main class="wrap">
+  <section>
+    <div class="resume" id="resume"><span id="resumeTxt"></span><button id="resumeBtn">Lanjut baca</button></div>
+    <h2>Jelajahi komik</h2>
+    <div class="chips" id="chips" role="group" aria-label="Filter genre"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<footer><div class="wrap">MacaVerse versi uji coba. Semua judul, kreator, dan gambar di sini adalah contoh fiktif untuk keperluan pengujian.</div></footer>
+
+<dialog id="detail" aria-labelledby="dTitle"></dialog>
+<dialog id="reader" class="reader" aria-label="Pembaca komik"></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const COMICS=[
+ {id:1,t:"Pendekar Kopi Tubruk",g:"Aksi",a:"Raka Wirawan",e:42,r:4.8,s:"Tamat",h:22,d:"Seorang barista ronda malam menemukan bahwa ampas kopinya bisa memanggil jurus leluhur."},
+ {id:2,t:"Sekolah di Atas Awan",g:"Fantasi",a:"Nadira Putri",e:28,r:4.6,s:"Berlanjut",h:200,d:"Sekolah menengah melayang di langit Kalimantan, dan murid barunya takut ketinggian."},
+ {id:3,t:"Rindu Kereta 07.15",g:"Romansa",a:"Salsa Maheswari",e:36,r:4.9,s:"Berlanjut",h:335,d:"Dua penumpang yang tak pernah bertukar nama, hanya bertukar tempat duduk."},
+ {id:4,t:"Hantu Kos Nomor 13",g:"Komedi",a:"Bimo Santosa",e:55,r:4.5,s:"Berlanjut",h:270,d:"Penghuni kos menagih uang sewa ke hantu yang menolak pindah."},
+ {id:5,t:"Kucing Penjaga Gerbang",g:"Fantasi",a:"Laras Anindya",e:19,r:4.7,s:"Berlanjut",h:165,d:"Setiap malam kucing kampung menjaga gerbang menuju dunia yang tidak boleh dibuka."},
+ {id:6,t:"Detektif Warung Tegal",g:"Misteri",a:"Dimas Prakoso",e:31,r:4.4,s:"Tamat",h:30,d:"Kasus hilangnya sambal paling pedas di Tegal, dipecahkan sambil makan siang."},
+ {id:7,t:"Robot Tukang Bakso",g:"Komedi",a:"Tari Kusuma",e:24,r:4.3,s:"Berlanjut",h:185,d:"Tahun 2087, bakso masih dijual keliling, kini oleh robot yang rajin bertanya soal makna hidup."},
+ {id:8,t:"Laut Terakhir Nusantara",g:"Aksi",a:"Ocha Ramadhan",e:47,r:4.9,s:"Berlanjut",h:215,d:"Armada kapal pinisi mengejar peta terakhir sebelum laut menghilang."}
+];
+const LINES=["Pagi itu terasa berbeda.","“Kamu dengar itu juga?”","Tidak ada jalan kembali.","Semua bermula dari satu keputusan kecil.","“Bersambung ke episode berikutnya.”"];
+const $=s=>document.querySelector(s);
+const store={get(k,f){try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let saved=store.get("mv_saved",[]),last=store.get("mv_last",null),done=store.get("mv_done",{}),genre="Semua",cur=null;
+
+function cover(c){
+  const h=c.h,h2=(h+50)%360,words=c.t.split(" ");
+  const lines=[];let l="";words.forEach(w=>{if((l+" "+w).trim().length>11&&l){lines.push(l);l=w}else l=(l+" "+w).trim()});lines.push(l);
+  const txt=lines.slice(0,4).map((x,i)=>`<text x="18" y="${200+i*30}" font-family="Bricolage Grotesque,Trebuchet MS,sans-serif" font-weight="800" font-size="26" fill="#fff" stroke="#1C1640" stroke-width="6" paint-order="stroke">${x}</text>`).join("");
+  return `<svg viewBox="0 0 240 320" aria-hidden="true"><defs><linearGradient id="g${c.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${h} 85% 58%)"/><stop offset="1" stop-color="hsl(${h2} 80% 38%)"/></linearGradient><pattern id="p${c.id}" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.8" fill="#fff" opacity=".22"/></pattern></defs><rect width="240" height="320" fill="url(#g${c.id})"/><rect width="240" height="320" fill="url(#p${c.id})"/><circle cx="165" cy="85" r="52" fill="hsl(${h2} 90% 70%)" stroke="#1C1640" stroke-width="5"/><path d="M120 150 Q165 100 215 150" fill="none" stroke="#1C1640" stroke-width="5"/>${txt}</svg>`;
+}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.x);toast.x=setTimeout(()=>t.classList.remove("on"),1800)}
+function stats(){$("#sEps").textContent=COMICS.reduce((n,c)=>n+c.e,0);$("#sSaved").textContent=saved.length;$("#sCount").textContent=COMICS.length}
+
+function chips(){
+  const gs=["Semua",...new Set(COMICS.map(c=>c.g)),"Tersimpan"];
+  $("#chips").innerHTML=gs.map(g=>`<button class="chip" aria-pressed="${g===genre}" data-g="${g}">${g}</button>`).join("");
+}
+function grid(){
+  const q=$("#q").value.trim().toLowerCase();
+  const list=COMICS.filter(c=>(genre==="Semua"||(genre==="Tersimpan"?saved.includes(c.id):c.g===genre))&&(!q||(c.t+" "+c.a).toLowerCase().includes(q)));
+  $("#grid").innerHTML=list.length?list.map(c=>`<button class="card" data-id="${c.id}"><div class="cover">${cover(c)}</div><h3>${c.t}</h3><small>${c.g} • ★ ${c.r}</small></button>`).join(""):`<div class="empty" style="grid-column:1/-1">${genre==="Tersimpan"?"Belum ada komik tersimpan. Buka komik lalu pilih Simpan.":"Tidak ada komik yang cocok. Coba kata kunci lain atau pilih genre Semua."}</div>`;
+}
+function resume(){
+  const el=$("#resume");
+  if(last){const c=COMICS.find(x=>x.id===last.id);if(c){$("#resumeTxt").textContent=`Terakhir dibaca: ${c.t}, episode ${last.ep}`;el.classList.add("on");return}}
+  el.classList.remove("on");
+}
+function detail(id){
+  const c=COMICS.find(x=>x.id===id);cur=c;const isSaved=saved.includes(id);
+  const eps=Array.from({length:c.e},(_,i)=>c.e-i);
+  const d=$("#detail");
+  d.innerHTML=`<div class="dhead"><div class="cover">${cover(c)}</div><div class="dinfo"><h2 id="dTitle">${c.t}</h2><div>oleh ${c.a}</div><div class="tags"><span class="tag">${c.g}</span><span class="tag">${c.s}</span><span class="tag">★ ${c.r}</span><span class="tag">${c.e} episode</span></div><p>${c.d}</p><div class="row"><button class="btn main" data-read="1">Baca episode 1</button><button class="btn" id="saveBtn">${isSaved?"Hapus dari simpanan":"Simpan"}</button><button class="btn" data-close>Tutup</button></div></div></div><div class="eps">${eps.map(n=>`<button class="ep ${(done[c.id]||[]).includes(n)?"read":""}" data-read="${n}"><span>Episode ${n}</span><span>${(done[c.id]||[]).includes(n)?"Sudah dibaca":"Baca"}</span></button>`).join("")}</div>`;
+  d.showModal();
+}
+function panel(c,ep,i){
+  const h=(c.h+i*40+ep*7)%360,l=LINES[i];
+  return `<svg viewBox="0 0 520 380" role="img" aria-label="Panel ${i+1}"><rect width="520" height="380" fill="hsl(${h} 70% ${i%2?82:70}%)"/><circle cx="${120+i*70}" cy="250" r="${60+i*8}" fill="hsl(${(h+60)%360} 75% 45%)" stroke="#1C1640" stroke-width="5"/><rect x="${300-i*20}" y="120" width="150" height="190" rx="12" fill="hsl(${(h+160)%360} 65% 55%)" stroke="#1C1640" stroke-width="5"/><rect x="24" y="22" width="${Math.min(470,l.length*12+30)}" height="52" rx="22" fill="#fff" stroke="#1C1640" stroke-width="4"/><text x="40" y="55" font-family="Figtree,sans-serif" font-weight="600" font-size="19" fill="#1C1640">${l}</text><rect x="4" y="4" width="512" height="372" fill="none" stroke="#1C1640" stroke-width="6"/></svg>`;
+}
+function read(ep){
+  const c=cur,r=$("#reader");
+  last={id:c.id,ep};store.set("mv_last",last);
+  done[c.id]=[...new Set([...(done[c.id]||[]),ep])];store.set("mv_done",done);
+  r.innerHTML=`<div class="rbar"><strong>${c.t} • Ep ${ep}</strong><button class="btn" data-prev ${ep<=1?"disabled":""}>Sebelumnya</button><button class="btn" data-next ${ep>=c.e?"disabled":""}>Berikutnya</button><button class="btn" data-rclose>Tutup</button></div><div class="strip">${LINES.map((_,i)=>panel(c,ep,i)).join("")}</div><div class="rend"><p>Akhir episode ${ep}.</p>${ep<c.e?`<button class="btn main" data-next>Lanjut ke episode ${ep+1}</button>`:"<p>Ini episode terbaru. Tunggu kelanjutannya.</p>"}</div>`;
+  r.dataset.ep=ep;
+  if(!r.open)r.showModal();
+  r.scrollTop=0;resume();
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.g){genre=t.dataset.g;chips();grid()}
+  else if(t.classList.contains("card"))detail(+t.dataset.id);
+  else if(t.dataset.read){read(+t.dataset.read);const dd=$("#detail");if(dd.open)dd.close()}
+  else if(t.hasAttribute("data-close"))$("#detail").close();
+  else if(t.hasAttribute("data-rclose")){$("#reader").close();if(cur)detail(cur.id)}
+  else if(t.hasAttribute("data-next"))read(+$("#reader").dataset.ep+1);
+  else if(t.hasAttribute("data-prev"))read(+$("#reader").dataset.ep-1);
+  else if(t.id==="saveBtn"){
+    const i=saved.indexOf(cur.id);if(i>-1){saved.splice(i,1);toast("Dihapus dari simpanan")}else{saved.push(cur.id);toast("Tersimpan")}
+    store.set("mv_saved",saved);t.textContent=saved.includes(cur.id)?"Hapus dari simpanan":"Simpan";stats();grid()
+  }
+  else if(t.id==="resumeBtn"&&last){cur=COMICS.find(x=>x.id===last.id);read(last.ep)}
+  else if(t.id==="themeBtn"){
+    const root=document.documentElement,dark=root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    root.dataset.theme=dark?"light":"dark"
+  }
+});
+$("#q").addEventListener("input",grid);
+stats();chips();grid();resume();
+</script>
+</body>
+</html>
